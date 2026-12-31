@@ -1,0 +1,9 @@
+{
+  "name": "synthetic-public-fixture",
+  "version": "1.0",
+  "dependencies": [
+    "system.md",
+    "policy.md",
+    "worker.md"
+  ]
+}

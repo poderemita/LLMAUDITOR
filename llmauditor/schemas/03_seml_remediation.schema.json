@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/llmauditor/03_seml_remediation.schema.json",
+  "title": "03_seml_remediation",
+  "type": "object",
+  "required": [
+    "artifact_type",
+    "schema_version",
+    "execution_mode",
+    "generated_at",
+    "data"
+  ],
+  "properties": {
+    "artifact_type": {
+      "const": "03_seml_remediation"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "mode",
+        "status",
+        "mutation_permitted",
+        "plan_generated",
+        "items"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "audit-only",
+            "audit-and-propose",
+            "audit-and-remediate"
+          ]
+        },
+        "status": {
+          "type": "string"
+        },
+        "mutation_permitted": {
+          "type": "boolean"
+        },
+        "plan_generated": {
+          "type": "boolean"
+        },
+        "items": {
+          "type": "array"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "execution_mode": {
+      "type": "string",
+      "enum": [
+        "audit-only",
+        "audit-and-propose",
+        "audit-and-remediate"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

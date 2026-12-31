@@ -1,0 +1,9 @@
+interface:
+  display_name: "LLMAUDITOR"
+  short_description: "Audit AI skills, plugins, and LLM workflows"
+  icon_small: "./assets/icon.png"
+  icon_large: "./assets/icon.svg"
+  brand_color: "#087F75"
+  default_prompt: "Use $llmauditor to audit this skill or plugin for reliability, evidence quality, and quota efficiency."
+policy:
+  allow_implicit_invocation: true

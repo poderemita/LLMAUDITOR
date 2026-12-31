@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.zip
+.env*
+audit-output*/
+private-inputs/
+COMPACT_REPORT.json
+*.jsonl

@@ -1,0 +1,4 @@
+# Host discovery
+
+2. For every skill or plugin, identify the execution OS and active AI client from trusted session context and local runtime signals. Distinguish a remote shell or container from the user's device. Report Windows, Linux, macOS or unknown. Record the host separately from the underlying model and target platform. Installed tools, API keys and target filenames cannot prove the active host.
+3. Pass the known client via --host codex, gemini, claude or opencode. Use --host unknown for unresolved conflicts. Without a declaration, the CLI uses environment hints only. Honor requested standards via repeated --standard flags. Otherwise use a corroborated host when appropriate. If unclear or consequential, ask once: "Which standards should I apply: OpenAI Codex, Google Gemini CLI, Anthropic Claude Code, OpenCode, or a combination?" Continue shared checks while awaiting clarification. Never certify an assumed platform.

@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.2",
+  "weights": {
+    "seml": 0.5,
+    "msh": 0.5
+  },
+  "seml_domains": {
+    "stage_coverage": 0.22,
+    "loop_closure": 0.22,
+    "correction_revalidation": 0.18,
+    "memory_integrity": 0.16,
+    "learning_propagation": 0.12,
+    "delivery_gating": 0.1
+  },
+  "msh_domains": {
+    "prompt_engineering": 0.14,
+    "authority": 0.16,
+    "phase_consolidation": 0.1,
+    "factor_optimization": 0.12,
+    "variation_control": 0.16,
+    "regression": 0.12,
+    "dependency_orchestration": 0.12,
+    "continuous_delivery": 0.08
+  },
+  "severity_penalties": {
+    "P0": 35,
+    "P1": 15,
+    "P2": 5,
+    "P3": 1
+  },
+  "release_gate": {
+    "block_on_p0": true,
+    "max_unresolved_p1_for_pass": 0,
+    "minimum_overall_score": 80,
+    "minimum_seml_score": 75,
+    "minimum_msh_score": 75
+  },
+  "thresholds": {
+    "directive_density_per_1000_words": 30,
+    "large_prompt_words": 4000,
+    "ambiguity_hits_per_1000_words": 8,
+    "missing_dependency_is": "P1"
+  },
+  "scan_extensions": [
+    ".md",
+    ".txt",
+    ".json",
+    ".yaml",
+    ".yml",
+    ".toml",
+    ".py",
+    ".js",
+    ".ts",
+    ".tsx",
+    ".jsx"
+  ],
+  "public": {
+    "round_scores_to": 1,
+    "include_timing": true,
+    "include_consumption": true,
+    "include_structure": true
+  },
+  "execution_modes": {
+    "selection_required": true,
+    "default_mode": null,
+    "modes": {
+      "audit-only": {
+        "mutation_permitted": false,
+        "generate_execution_plan": false,
+        "validate_post_change": false,
+        "description": "Complete SEML + MSH diagnosis only. No executable remediation sequence and no target mutation."
+      },
+      "audit-and-propose": {
+        "mutation_permitted": false,
+        "generate_execution_plan": true,
+        "validate_post_change": false,
+        "description": "Complete SEML + MSH diagnosis and produce a prioritized remediation plan/patch specification without modifying the target."
+      },
+      "audit-and-remediate": {
+        "mutation_permitted": true,
+        "generate_execution_plan": true,
+        "validate_post_change": true,
+        "description": "Complete SEML + MSH diagnosis, remediate through the authorized host environment, then re-audit, validate, and regression-check."
+      }
+    }
+  },
+  "reliability_envelope": {
+    "project_intent_maturity": {
+      "pass_score": 70,
+      "conditional_score": 40,
+      "blocking_if_missing": [
+        "objective",
+        "deliverable"
+      ]
+    },
+    "context_efficiency": {
+      "pass_score": 75,
+      "conditional_score": 50,
+      "high_redundancy_ratio": 0.2
+    },
+    "authority_quality": {
+      "pass_score": 70,
+      "conditional_score": 45
+    },
+    "structural_reliability": {
+      "pass_score": 75,
+      "conditional_score": 50
+    },
+    "testability": {
+      "pass_score": 70,
+      "conditional_score": 45
+    },
+    "delivery_integrity": {
+      "pass_score": 70,
+      "conditional_score": 45
+    },
+    "core_methodologies": {
+      "seml_pass_score": 75,
+      "msh_pass_score": 75
+    }
+  },
+  "profile_weights": {
+    "project_intent_maturity": 0.12,
+    "context_efficiency": 0.1,
+    "authority_quality": 0.13,
+    "structural_reliability": 0.15,
+    "seml": 0.15,
+    "msh": 0.15,
+    "testability": 0.1,
+    "delivery_integrity": 0.1
+  },
+  "report_profiles": {
+    "full": {
+      "default": true,
+      "artifact_count": 11,
+      "includes_public_benchmark": true
+    },
+    "compact": {
+      "allowed_modes": ["audit-only"],
+      "artifact_count": 1,
+      "same_analysis_phases_as_full": true,
+      "target_mutation_permitted": false
+    }
+  },
+  "quality_control": {
+    "schema_version": 1,
+    "primary_entrypoint": "scripts/run_audit.py",
+    "commands": ["check", "audit", "validate", "inventory", "benchmark", "evaluate"],
+    "test_command": ["-m", "unittest", "discover", "-s", "tests", "-v"],
+    "distribution_manifest": "DISTRIBUTION.json",
+    "policy": {
+      "execution_mode_selection_required": true,
+      "default_execution_mode": null,
+      "audit_only_permits_mutation": false,
+      "propose_mode_permits_mutation": false,
+      "static_auditor_does_not_mutate_target": true,
+      "output_must_be_outside_audited_target": true,
+      "public_output_must_be_sanitized": true,
+      "one_skill_command_entrypoint": true,
+      "project_specific_configs_are_inputs_not_skill_controller_copies": true
+    }
+  }
+}

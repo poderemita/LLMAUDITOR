@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/llmauditor/08_regression.schema.json",
+  "title": "08_regression",
+  "type": "object",
+  "required": [
+    "artifact_type",
+    "schema_version",
+    "execution_mode",
+    "generated_at",
+    "data"
+  ],
+  "properties": {
+    "artifact_type": {
+      "const": "08_regression"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "data": {
+      "type": "object"
+    },
+    "execution_mode": {
+      "type": "string",
+      "enum": [
+        "audit-only",
+        "audit-and-propose",
+        "audit-and-remediate"
+      ]
+    }
+  },
+  "additionalProperties": false
+}
