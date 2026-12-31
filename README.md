@@ -40,3 +40,22 @@ Open `audit-output/PRIVATE_REPORT.md` to review the findings. Validation checks 
 LLMAUDITOR includes [review guidance](llmauditor/references/platforms.md) for OpenAI Codex, Google Gemini CLI, Anthropic Claude Code, and OpenCode. Static checks flag issues for review. Verifying sources, measuring token savings, and assessing live model behavior require additional evidence.
 
 [Skill instructions](llmauditor/SKILL.md) · [CLI guide](llmauditor/README.md) · [Evaluation methods](llmauditor/references/evaluation.md) · [Security](llmauditor/SECURITY.md)
+
+## Technical reference
+
+| Component | Details |
+| --- | --- |
+| Skill version | 3.0.1 |
+| Codex entry point | [Instructions](llmauditor/SKILL.md) |
+| Supporting material | [Task guides](llmauditor/references/) |
+| Runtime and integrations | The Python 3.10+ CLI uses the standard library. Static audits require no model API or paid plugin. |
+
+**Installation check.** Open a new Codex session and invoke `$llmauditor`. The installed folder should contain `SKILL.md` directly. Keep its supporting directories together and store project files separately.
+
+**Verification.** Validate a synthetic report, then inspect the evidence for each high-severity finding. A rule match alone cannot establish an unsafe action.
+
+## Updates and support
+
+Review the [change history](https://github.com/poderemita/LLMAUDITOR/commits/main/) for fixes and enhancements. Record the commit ID when reproducing a result. To update, replace the complete skill folder from a single revision and repeat the verification step.
+
+For help, [open an issue](https://github.com/poderemita/LLMAUDITOR/issues) with the version, operating system, steps to reproduce, and expected and actual results. Remove credentials and private project data.
